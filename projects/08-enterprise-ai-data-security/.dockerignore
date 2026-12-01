@@ -8,3 +8,5 @@
 !results/
 !results/benchmark.json
 !results/failure-scenarios.json
+!architecture/
+!architecture/threat-model.md

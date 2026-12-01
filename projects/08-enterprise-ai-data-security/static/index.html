@@ -10,11 +10,12 @@
 <body>
 <header><div class="wrap"><strong>ElevateMantra</strong><nav><a href="#playground">Playground</a><a href="#failures">Failure lab</a><a href="#benchmarks">Benchmarks</a></nav></div></header>
 <main class="wrap">
-<section class="intro"><h1>Enterprise AI Data Security</h1><p>Explore what an enterprise agent can retrieve, send to a model, and disclose to a user. Each run uses predefined synthetic records.</p></section>
+<section class="intro"><h1>Enterprise AI Data Security</h1><p>Access to a record does not automatically permit disclosure. See what an AI agent can retrieve, what it can send to a simulated model, and what it can release to a user. This demo uses synthetic records and simulated identities.</p></section>
 <section aria-labelledby="architecture"><h2 id="architecture">Architecture overview</h2>
 <ol class="flow"><li>Tenant access</li><li>Classify and enforce</li><li>Simulate model</li><li>Validate full output</li><li>Release response</li></ol>
 <p>Tenant checks run before retrieval. The two gateways apply disclosure policy independently at the model and user boundaries.</p></section>
 <section id="playground"><h2>Security playground</h2>
+<p>Start with Customer PII, then compare the protected result with the synthetic baseline. Try Split model output to see why the gateway checks the assembled response.</p>
 <form id="controls">
 <label>Scenario <select name="scenario"></select></label>
 <label>Role <select name="role"><option>viewer</option><option>analyst</option></select></label>
@@ -22,11 +23,11 @@
 <label>Purpose <select name="purpose"><option>support</option><option>analytics</option></select></label>
 <label>Policy <select name="policy"><option>balanced</option><option>strict</option></select></label>
 <label>Disclosure checks <select name="enabled"><option value="true">Enabled</option><option value="false">Disabled · synthetic baseline</option></select></label>
-<button>Run scenario</button>
-</form><p id="status" role="status"></p><div id="output" class="output"></div></section>
+<button disabled>Run scenario</button>
+</form><p id="status" role="status">Loading scenarios…</p><div id="output" class="output"></div></section>
 <section id="failures"><h2>Failure injection lab</h2><div id="failure-options"></div><p id="failure-evidence" role="status"></p></section>
-<section id="benchmarks"><h2>Measured benchmarks</h2><p>Local synthetic corpus and in-process timings.</p><div id="benchmark"></div></section>
-<section><h2>Documentation</h2><ul id="docs"></ul></section>
+<section id="benchmarks"><h2>Measured benchmarks</h2><p>Measured locally on repeated synthetic templates. Timings exclude network and model-provider latency. The detector can miss unfamiliar formats and flag benign data.</p><div id="benchmark"></div></section>
+<section><h2>Documentation</h2><ul id="docs"><li><a href="/threat-model">Read the threat model and limitations</a></li></ul></section>
 </main>
 <footer class="wrap site-footer"><a href="https://www.elevatemantra.com/">www.elevatemantra.com</a></footer>
 </body>

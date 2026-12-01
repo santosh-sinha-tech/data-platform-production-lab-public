@@ -7,7 +7,7 @@ const docs = document.querySelector("#docs");
 for (const [label, path] of Object.entries({
   "Project 08 source on GitHub": "",
   "Architecture review": "architecture/architecture.md",
-  "Threat model and limitations": "architecture/threat-model.md",
+  "Threat model on GitHub": "architecture/threat-model.md",
   "Benchmark methodology": "results/benchmark.md",
 })) {
   const li = document.createElement("li");
@@ -25,7 +25,10 @@ async function request(path, options) {
   return data;
 }
 
+let latestRun = 0;
+
 async function simulate() {
+  const runId = ++latestRun;
   const fields = Object.fromEntries(new FormData(form));
   fields.enabled = fields.enabled === "true";
   output.replaceChildren();
@@ -36,6 +39,7 @@ async function simulate() {
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify(fields),
     });
+    if (runId !== latestRun) return;
     status.textContent = data.scenario + " · " + data.status;
     for (const [key, title] of Object.entries({
       original: "Original synthetic input",
@@ -53,7 +57,7 @@ async function simulate() {
       output.append(card);
     }
   } catch (error) {
-    status.textContent = error.message;
+    if (runId === latestRun) status.textContent = error.message;
   }
 }
 form.addEventListener("submit", event => {
@@ -68,7 +72,8 @@ Promise.all([request("/api/catalog"), request("/api/failures")]).then(([catalog,
       const result = evidence[id];
       document.querySelector("#failure-evidence").textContent =
         result.status + " · " + result.observed + ". Control: " + result.control +
-        ". Residual risk: " + result.residual_risk + ".";
+        ". Residual risk: " + result.residual_risk + "." +
+        ("OPQ".includes(id) ? " Evidence from isolated tests." : "");
       if ("OPQ".includes(id)) return;
       form.reset();
       form.elements.scenario.value = id;
@@ -81,7 +86,9 @@ Promise.all([request("/api/catalog"), request("/api/failures")]).then(([catalog,
     }
     document.querySelector("#failure-options").append(button);
   }
-}).catch(error => { status.textContent = error.message; });
+  form.querySelector("button").disabled = false;
+  status.textContent = "";
+}).catch(() => { status.textContent = "Scenarios unavailable. Reload to retry."; });
 request("/api/benchmark").then(data => {
   const target = document.querySelector("#benchmark");
   const corpus = data.accuracy.at(-1);

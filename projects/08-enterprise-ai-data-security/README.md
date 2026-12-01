@@ -4,6 +4,8 @@
 
 This lab separates tenant retrieval, transfer to a simulated model, and release to a user. It shows policy decisions, a request-scoped encrypted token vault, whole-response validation, and failure behavior. The selectable roles and tenants are synthetic simulation inputs. Source records, prompts, RAG and MCP fixtures, and model outputs are predefined.
 
+[Open the public demo](https://elevatemantra-ai-data-security.onrender.com/). Render Free can take about a minute to wake after inactivity.
+
 ## Run locally
 
 From this directory with Python 3.11 or newer:
@@ -17,7 +19,7 @@ PYTHONPATH=. .venv/bin/python scripts/benchmark.py
 .venv/bin/python -m uvicorn app:app --no-access-log --no-server-header
 ```
 
-Open [the local demo](http://127.0.0.1:8000/). Start with Customer PII and compare viewer with analyst. Split model output shows why each chunk cannot be inspected in isolation. Disabling disclosure checks leaves tenant isolation and API admission controls active. The administrative, rate-limit, and oversized-body cases display evidence from isolated verification runs.
+After starting Uvicorn, open `http://127.0.0.1:8000/` on the same computer. Start with Customer PII and compare viewer with analyst. Split model output shows why each chunk cannot be inspected in isolation. Disabling disclosure checks leaves tenant isolation and API admission controls active. The administrative, rate-limit, and oversized-body cases display evidence from isolated verification runs.
 
 ## Review
 
@@ -28,6 +30,7 @@ Open [the local demo](http://127.0.0.1:8000/). Start with Customer PII and compa
 - [Measured benchmark](results/benchmark.md) and [JSON](results/benchmark.json)
 - [Repository release audit](../../docs/security-audits/08-enterprise-ai-data-security.md)
 - [Publication summary](PUBLICATION_SUMMARY.md)
+- [Independent pre-publication audit](review/PRE_PUBLICATION_AUDIT.md)
 
 ## Deployment
 

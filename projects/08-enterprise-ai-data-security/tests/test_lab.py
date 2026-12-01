@@ -123,6 +123,11 @@ def test_same_origin_ui_and_health(client):
     assert client.get("/style.css").status_code == 200
     assert "access-control-allow-origin" not in client.get("/", headers={"Origin": "https://example.invalid"}).headers
     assert client.get("/api/benchmark").status_code == 200
+    assert 'href="/threat-model"' in page.text
+    threat_model = client.get("/threat-model")
+    assert threat_model.status_code == 200
+    assert threat_model.headers["content-type"].startswith("text/plain")
+    assert threat_model.text.startswith("# Threat model and residual risks")
 
 
 def test_engine_exception_fails_closed(client, monkeypatch):
