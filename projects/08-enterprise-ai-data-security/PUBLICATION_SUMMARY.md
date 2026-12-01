@@ -13,8 +13,8 @@ FastAPI and Pydantic enforce finite selectors. Deterministic recognizers feed fi
 | Dependency advisories | pip-audit checked 25 pins with zero known vulnerabilities |
 | Container security | Debian image rejected. Replacement Alpine ARM64 and AMD64 images returned zero Trivy package or secret findings. |
 | Other security gates | See [release audit](../../docs/security-audits/08-enterprise-ai-data-security.md) |
-| Public project URL | Pending publication |
-| Live demo URL | Pending authenticated hosting access and release verification |
+| Public project URL | [Project 08 on GitHub](https://github.com/santosh-sinha-tech/data-platform-production-lab-public/tree/main/projects/08-enterprise-ai-data-security) |
+| Live demo URL | [Free Render deployment](https://elevatemantra-ai-data-security.onrender.com) |
 
 ## Five findings
 

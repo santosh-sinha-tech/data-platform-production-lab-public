@@ -33,7 +33,7 @@ Open [the local demo](http://127.0.0.1:8000/). Start with Customer PII and compa
 
 `docker compose up --build -d` uses a loopback port, read-only filesystem, resource limits and a non-root user. The image pins the Alpine Python base by digest, applies distribution security updates at build time, and removes pip from the runtime. A public deployment requires a scanned image and a configured HTTPS host. The candidate free-tier target is a Render Docker web service with this directory as root, health path `/health`, `DEMO_HTTPS=1`, and automatic deploys disabled until gates pass. Run `python scripts/smoke.py https://<deployed-host>` against the real endpoint. Render free instances can spin down after 15 idle minutes, start on demand, and discard local files. [Render free service limits](https://render.com/docs/free)
 
-Live URL pending release gates and authorized hosting access. Current recurring deployment spend is $0.
+[Open the verified live demo](https://elevatemantra-ai-data-security.onrender.com). Render uses Free compute, a `/health` probe, HTTPS security headers, and manual deployments from the audited feature branch.
 
 ## Production readiness
 
