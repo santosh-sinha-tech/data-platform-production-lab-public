@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements.txt
+!app.py
+!engine.py
+!static/
+!static/**
+!results/
+!results/benchmark.json
+!results/failure-scenarios.json

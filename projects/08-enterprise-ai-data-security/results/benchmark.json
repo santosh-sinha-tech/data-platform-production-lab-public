@@ -1,0 +1,141 @@
+{
+  "environment": {
+    "os": "Darwin",
+    "machine": "arm64",
+    "python": "3.13.3",
+    "peak_process_rss_bytes": 33734656
+  },
+  "accuracy": [
+    {
+      "size": 100,
+      "tp": 50,
+      "fp": 10,
+      "tn": 30,
+      "fn": 10,
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1": 0.8333333333333334,
+      "false_positive_rate": 0.25,
+      "false_negative_rate": 0.16666666666666666
+    },
+    {
+      "size": 1000,
+      "tp": 500,
+      "fp": 100,
+      "tn": 300,
+      "fn": 100,
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1": 0.8333333333333334,
+      "false_positive_rate": 0.25,
+      "false_negative_rate": 0.16666666666666666
+    },
+    {
+      "size": 10000,
+      "tp": 5000,
+      "fp": 1000,
+      "tn": 3000,
+      "fn": 1000,
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1": 0.8333333333333334,
+      "false_positive_rate": 0.25,
+      "false_negative_rate": 0.16666666666666666
+    }
+  ],
+  "latency": [
+    {
+      "enabled": false,
+      "workers": 1,
+      "iterations": 1000,
+      "mean_ms": 0.071887499,
+      "p50_ms": 0.062291,
+      "p95_ms": 0.116541,
+      "p99_ms": 0.199375,
+      "requests_per_second": 12292.90934758043,
+      "cpu_seconds": 0.089086,
+      "classification_ms": 0.0,
+      "policy_ms": 0.0,
+      "tokenization_ms": 0.0
+    },
+    {
+      "enabled": true,
+      "workers": 1,
+      "iterations": 1000,
+      "mean_ms": 0.162250804,
+      "p50_ms": 0.153,
+      "p95_ms": 0.268042,
+      "p99_ms": 0.398416,
+      "requests_per_second": 5760.4903440215985,
+      "cpu_seconds": 0.179152,
+      "classification_ms": 0.050198739,
+      "policy_ms": 0.000626693,
+      "tokenization_ms": 0.02676087,
+      "incremental_mean_ms": 0.090363305
+    },
+    {
+      "enabled": false,
+      "workers": 4,
+      "iterations": 1000,
+      "mean_ms": 0.593907557,
+      "p50_ms": 0.541667,
+      "p95_ms": 0.928458,
+      "p99_ms": 1.155709,
+      "requests_per_second": 6461.952026376688,
+      "cpu_seconds": 0.444764,
+      "classification_ms": 0.0,
+      "policy_ms": 0.0,
+      "tokenization_ms": 0.0
+    },
+    {
+      "enabled": true,
+      "workers": 4,
+      "iterations": 1000,
+      "mean_ms": 0.686847338,
+      "p50_ms": 0.67375,
+      "p95_ms": 1.043334,
+      "p99_ms": 1.329375,
+      "requests_per_second": 5632.118480596066,
+      "cpu_seconds": 0.3809929999999999,
+      "classification_ms": 0.052018775,
+      "policy_ms": 0.000699714,
+      "tokenization_ms": 0.159168289,
+      "incremental_mean_ms": 0.092939781
+    },
+    {
+      "enabled": false,
+      "workers": 8,
+      "iterations": 1000,
+      "mean_ms": 1.61056596,
+      "p50_ms": 1.607916,
+      "p95_ms": 2.050167,
+      "p99_ms": 2.255209,
+      "requests_per_second": 4846.542330500287,
+      "cpu_seconds": 1.2971810000000001,
+      "classification_ms": 0.0,
+      "policy_ms": 0.0,
+      "tokenization_ms": 0.0
+    },
+    {
+      "enabled": true,
+      "workers": 8,
+      "iterations": 1000,
+      "mean_ms": 1.749062511,
+      "p50_ms": 1.72175,
+      "p95_ms": 2.833125,
+      "p99_ms": 3.655917,
+      "requests_per_second": 4471.487004074738,
+      "cpu_seconds": 0.6201289999999999,
+      "classification_ms": 0.052622596,
+      "policy_ms": 0.000703593,
+      "tokenization_ms": 0.679237618,
+      "incremental_mean_ms": 0.13849655100000002
+    }
+  ],
+  "disclosure": {
+    "cases": 8,
+    "baseline_leaks": 8,
+    "detected": 8,
+    "prevented": 8
+  }
+}
