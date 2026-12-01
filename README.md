@@ -18,7 +18,8 @@ Santosh Sinha Tech
         ├── 04-enterprise-llm-gateway/
         ├── 05-ai-platform-observability/
         ├── 06-enterprise-agent-reliability/
-        └── 07-enterprise-mcp-security-governance/
+        ├── 07-enterprise-mcp-security-governance/
+        └── 08-enterprise-ai-data-security/
 ```
 
 | Project | Production question | Start here |
@@ -30,6 +31,7 @@ Santosh Sinha Tech
 | **05 — AI Platform Observability** | How can operational signals distinguish transport success from useful AI outcomes? | [Project 05](projects/05-ai-platform-observability/README.md) |
 | **06 — Enterprise Agent Reliability & Governance** | Can an agent execute the correct tool safely under failure, approval and policy constraints? | [Project 06](projects/06-enterprise-agent-reliability/README.md) |
 | **07 — Enterprise MCP Security & Governance** | Who decides whether a discovered MCP tool is safe and authorized to execute? | [Project 07](projects/07-enterprise-mcp-security-governance/README.md) |
+| **08 — Enterprise AI Data Security & PII Protection** | How can an AI application enforce disclosure policies before and after model execution? | [Project 08](projects/08-enterprise-ai-data-security/README.md) · [Live demo](https://elevatemantra-ai-data-security.onrender.com/) |
 
 Workloads are synthetic and illustrative. Results describe the recorded experiments, not customer systems or production deployments. Each project's documentation records its verification outcomes, limitations, and any outstanding checks.
 
