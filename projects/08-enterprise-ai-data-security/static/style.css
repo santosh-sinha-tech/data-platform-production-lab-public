@@ -42,3 +42,5 @@ table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:t
 td,th{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
 
 .site-footer{padding-block:8px 28px;color:var(--muted)}
+
+button:disabled{opacity:.65;cursor:wait}

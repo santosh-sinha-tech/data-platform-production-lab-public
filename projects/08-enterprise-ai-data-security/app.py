@@ -66,6 +66,11 @@ async def style():
     return FileResponse(ROOT / "static/style.css")
 
 
+@app.get("/threat-model")
+async def threat_model():
+    return FileResponse(ROOT / "architecture/threat-model.md", media_type="text/plain")
+
+
 @app.get("/health")
 async def health():
     return {"status": "ok"}
