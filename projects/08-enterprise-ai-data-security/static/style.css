@@ -25,3 +25,5 @@ a{color:#164a7b}
 #benchmark{overflow-x:auto}
 table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
 td,th{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+
+.site-footer{padding-block:8px 28px}

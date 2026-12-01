@@ -2,9 +2,10 @@ const form = document.querySelector("#controls");
 const status = document.querySelector("#status");
 const output = document.querySelector("#output");
 const root = "https://github.com/santosh-sinha-tech/data-platform-production-lab-public";
+const projectPath = "projects/08-enterprise-ai-data-security";
 const docs = document.querySelector("#docs");
 for (const [label, path] of Object.entries({
-  "Public source repository": "",
+  "Project 08 source on GitHub": "",
   "Architecture review": "architecture/architecture.md",
   "Threat model and limitations": "architecture/threat-model.md",
   "Benchmark methodology": "results/benchmark.md",
@@ -12,7 +13,7 @@ for (const [label, path] of Object.entries({
   const li = document.createElement("li");
   const link = document.createElement("a");
   link.textContent = label;
-  link.href = path ? root + "/blob/main/projects/08-enterprise-ai-data-security/" + path : root;
+  link.href = path ? root + "/blob/main/" + projectPath + "/" + path : root + "/tree/main/" + projectPath;
   li.append(link);
   docs.append(li);
 }
