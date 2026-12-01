@@ -30,6 +30,7 @@ After starting Uvicorn, open `http://127.0.0.1:8000/` on the same computer. Star
 - [Measured benchmark](results/benchmark.md) and [JSON](results/benchmark.json)
 - [Repository release audit](../../docs/security-audits/08-enterprise-ai-data-security.md)
 - [Publication summary](PUBLICATION_SUMMARY.md)
+- [Independent pre-publication audit](review/PRE_PUBLICATION_AUDIT.md)
 
 ## Deployment
 

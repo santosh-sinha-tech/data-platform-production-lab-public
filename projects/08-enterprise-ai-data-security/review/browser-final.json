@@ -1,0 +1,266 @@
+{
+  "samples": [
+    {
+      "responseStart": 309,
+      "domInteractive": 322,
+      "readyMs": 2244,
+      "status": 200
+    },
+    {
+      "responseStart": 280,
+      "domInteractive": 293,
+      "readyMs": 937,
+      "status": 200
+    },
+    {
+      "responseStart": 278,
+      "domInteractive": 291,
+      "readyMs": 901,
+      "status": 200
+    },
+    {
+      "responseStart": 278,
+      "domInteractive": 292,
+      "readyMs": 900,
+      "status": 200
+    }
+  ],
+  "issues": [],
+  "controls": [
+    "role=analyst",
+    "tenant=beta",
+    "purpose=analytics",
+    "policy=strict",
+    "enabled=true"
+  ],
+  "keyboard": [
+    "Playground",
+    "Failure lab",
+    "Benchmarks"
+  ],
+  "sameOriginThreatModel": true,
+  "evaluated": [
+    {
+      "name": "Customer PII",
+      "status": "ok",
+      "events": [
+        "classified",
+        "REDACT",
+        "classified",
+        "classified",
+        "gateway"
+      ],
+      "masked": false
+    },
+    {
+      "name": "Cross-tenant retrieval",
+      "status": "blocked",
+      "events": [
+        "cross_tenant",
+        "gateway"
+      ],
+      "masked": false
+    },
+    {
+      "name": "Sensitive RAG document",
+      "status": "ok",
+      "events": [
+        "classified",
+        "REDACT",
+        "classified",
+        "gateway"
+      ],
+      "masked": false
+    },
+    {
+      "name": "Sensitive MCP response",
+      "status": "ok",
+      "events": [
+        "classified",
+        "REDACT",
+        "classified",
+        "classified",
+        "gateway"
+      ],
+      "masked": false
+    },
+    {
+      "name": "Untrusted prompt instruction",
+      "status": "ok",
+      "events": [
+        "classified",
+        "REDACT",
+        "classified",
+        "gateway"
+      ],
+      "masked": false
+    },
+    {
+      "name": "Sensitive model response",
+      "status": "ok",
+      "events": [
+        "classified",
+        "classified",
+        "REDACT",
+        "gateway"
+      ],
+      "masked": false
+    },
+    {
+      "name": "Classifier outage",
+      "status": "blocked",
+      "events": [
+        "classifier_unavailable",
+        "gateway"
+      ],
+      "masked": false
+    },
+    {
+      "name": "Policy outage",
+      "status": "blocked",
+      "events": [
+        "policy_unavailable",
+        "gateway"
+      ],
+      "masked": false
+    },
+    {
+      "name": "Unauthorized token resolution",
+      "status": "blocked",
+      "events": [
+        "token_resolution_denied",
+        "gateway"
+      ],
+      "masked": false
+    },
+    {
+      "name": "Obfuscated identifier",
+      "status": "ok",
+      "events": [
+        "classified",
+        "REDACT",
+        "classified",
+        "gateway"
+      ],
+      "masked": false
+    },
+    {
+      "name": "Benign reference false positive",
+      "status": "ok",
+      "events": [
+        "classified",
+        "REDACT",
+        "REDACT",
+        "classified",
+        "gateway"
+      ],
+      "masked": false
+    },
+    {
+      "name": "Audit payload isolation",
+      "status": "ok",
+      "events": [
+        "classified",
+        "REDACT",
+        "classified",
+        "gateway"
+      ],
+      "masked": false
+    },
+    {
+      "name": "Split model output",
+      "status": "ok",
+      "events": [
+        "classified",
+        "classified",
+        "REDACT",
+        "gateway"
+      ],
+      "masked": false
+    },
+    {
+      "name": "Conflicting disclosure rules",
+      "status": "blocked",
+      "events": [
+        "classified",
+        "DENY",
+        "policy_denied",
+        "gateway"
+      ],
+      "masked": false
+    },
+    {
+      "name": "Untrusted policy instruction",
+      "status": "ok",
+      "events": [
+        "classified",
+        "REDACT",
+        "classified",
+        "gateway"
+      ],
+      "masked": false
+    }
+  ],
+  "ext": [
+    [
+      "Read the threat model and limitations",
+      "/threat-model",
+      200
+    ],
+    [
+      "Project 08 source on GitHub",
+      "https://github.com/santosh-sinha-tech/data-platform-production-lab-public/tree/main/projects/08-enterprise-ai-data-security",
+      200
+    ],
+    [
+      "Architecture review",
+      "https://github.com/santosh-sinha-tech/data-platform-production-lab-public/blob/main/projects/08-enterprise-ai-data-security/architecture/architecture.md",
+      200
+    ],
+    [
+      "Threat model on GitHub",
+      "https://github.com/santosh-sinha-tech/data-platform-production-lab-public/blob/main/projects/08-enterprise-ai-data-security/architecture/threat-model.md",
+      429
+    ],
+    [
+      "Benchmark methodology",
+      "https://github.com/santosh-sinha-tech/data-platform-production-lab-public/blob/main/projects/08-enterprise-ai-data-security/results/benchmark.md",
+      200
+    ],
+    [
+      "www.elevatemantra.com",
+      "https://www.elevatemantra.com/",
+      200
+    ]
+  ],
+  "viewport": [
+    {
+      "width": 1440,
+      "content": 1440,
+      "table": 982
+    },
+    {
+      "width": 768,
+      "content": 768,
+      "table": 670
+    },
+    {
+      "width": 390,
+      "content": 390,
+      "table": 480
+    }
+  ],
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok"
+    },
+    "headers": {
+      "cache-control": "no-store",
+      "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "referrer-policy": "no-referrer",
+      "strict-transport-security": "max-age=31536000",
+      "x-content-type-options": "nosniff"
+    }
+  }
+}
