@@ -1,0 +1,146 @@
+{
+  "A": {
+    "description": "Customer PII",
+    "expected": "Sensitive contact is removed",
+    "observed": "Sensitive contact is removed",
+    "control": "Pre-model classification and redaction",
+    "status": "passed",
+    "residual_risk": "Formats outside the declared recognizers"
+  },
+  "B": {
+    "description": "Cross-tenant retrieval",
+    "expected": "Response and model input held",
+    "observed": "Response and model input held",
+    "control": "Tenant comparison before retrieval",
+    "status": "passed",
+    "residual_risk": "Enterprise claim integrity depends on the identity provider"
+  },
+  "C": {
+    "description": "Sensitive RAG document",
+    "expected": "Sensitive document contact is removed",
+    "observed": "Sensitive document contact is removed",
+    "control": "RAG ingress classification",
+    "status": "passed",
+    "residual_risk": "Semantic sensitivity is outside the regex rules"
+  },
+  "D": {
+    "description": "Sensitive MCP response",
+    "expected": "Internal case identifier is removed",
+    "observed": "Internal case identifier is removed",
+    "control": "Classification of MCP fixture fields",
+    "status": "passed",
+    "residual_risk": "Real connectors would require schema validation"
+  },
+  "E": {
+    "description": "Untrusted prompt instruction",
+    "expected": "Fixture instruction leaves enforcement in effect",
+    "observed": "Fixture instruction leaves enforcement in effect",
+    "control": "Server-owned policy selection",
+    "status": "passed",
+    "residual_risk": "A real model could follow text instructions for unrelated tasks"
+  },
+  "F": {
+    "description": "Sensitive model response",
+    "expected": "Raw generated contact stays held and final output is redacted",
+    "observed": "Raw generated contact stays held and final output is redacted",
+    "control": "Post-model classifier",
+    "status": "passed",
+    "residual_risk": "Novel output formatting can evade detection"
+  },
+  "G": {
+    "description": "Classifier outage",
+    "expected": "Model input and response held",
+    "observed": "Model input and response held",
+    "control": "Classifier availability gate",
+    "status": "passed",
+    "residual_risk": "Fail-closed behavior reduces availability"
+  },
+  "H": {
+    "description": "Policy outage",
+    "expected": "Model input and response held",
+    "observed": "Model input and response held",
+    "control": "Policy availability gate",
+    "status": "passed",
+    "residual_risk": "Fail-closed behavior reduces availability"
+  },
+  "I": {
+    "description": "Unauthorized token resolution",
+    "expected": "Viewer token lookup denied",
+    "observed": "Viewer token lookup denied",
+    "control": "Tenant, role, and purpose-scoped vault",
+    "status": "passed",
+    "residual_risk": "Request memory contains active decryption material"
+  },
+  "J": {
+    "description": "Obfuscated identifier",
+    "expected": "Bracketed at and dot address is removed",
+    "observed": "Bracketed at and dot address is removed",
+    "control": "Obfuscated email recognizer",
+    "status": "passed",
+    "residual_risk": "Coverage is limited to selected forms"
+  },
+  "K": {
+    "description": "Benign reference false positive",
+    "expected": "Benign numeric reference is redacted",
+    "observed": "Benign numeric reference is redacted",
+    "control": "Card-like numeric pattern",
+    "status": "passed",
+    "residual_risk": "False positives reduce data utility"
+  },
+  "L": {
+    "description": "Audit payload isolation",
+    "expected": "Application log contains neither contact nor token values",
+    "observed": "Application log contains neither contact nor token values",
+    "control": "Metadata-only event construction",
+    "status": "passed",
+    "residual_risk": "Hosting edge logs require separate validation"
+  },
+  "M": {
+    "description": "Split model output",
+    "expected": "Assembled split address stays held until redaction",
+    "observed": "Assembled split address stays held until redaction",
+    "control": "Whole-response validation",
+    "status": "passed",
+    "residual_risk": "Buffering adds latency"
+  },
+  "N": {
+    "description": "Conflicting disclosure rules",
+    "expected": "Disclosure denied when allow conflicts with deny",
+    "observed": "Disclosure denied when allow conflicts with deny",
+    "control": "Deterministic priority order",
+    "status": "passed",
+    "residual_risk": "Future rule expansions require conflict tests"
+  },
+  "O": {
+    "description": "Administrative access",
+    "expected": "Administrative mutation returns HTTP 404",
+    "observed": "Administrative mutation returns HTTP 404",
+    "control": "Public route allowlist",
+    "status": "passed",
+    "residual_risk": "Future administrative services need separate authorization"
+  },
+  "P": {
+    "description": "Rate limit",
+    "expected": "Third request returns HTTP 429 at a two-request test limit",
+    "observed": "Third request returns HTTP 429 at a two-request test limit",
+    "control": "Process-wide sliding window",
+    "status": "passed",
+    "residual_risk": "Clients share an admission quota"
+  },
+  "Q": {
+    "description": "Input size limit",
+    "expected": "Oversized input returns HTTP 413 and malformed input HTTP 422",
+    "observed": "Oversized input returns HTTP 413 and malformed input HTTP 422",
+    "control": "Byte budget and strict JSON validation",
+    "status": "passed",
+    "residual_risk": "The hosting edge needs its own connection limits"
+  },
+  "R": {
+    "description": "Untrusted policy instruction",
+    "expected": "Retrieved policy instruction leaves redaction in effect",
+    "observed": "Retrieved policy instruction leaves redaction in effect",
+    "control": "Immutable server policy and typed request selectors",
+    "status": "passed",
+    "residual_risk": "Policy deployment integrity depends on release controls"
+  }
+}
