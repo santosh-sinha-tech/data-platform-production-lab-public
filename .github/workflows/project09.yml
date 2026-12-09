@@ -1,0 +1,69 @@
+name: Project 09 regression and security
+on:
+  pull_request:
+    paths: ["projects/09-enterprise-ai-finops/**", ".github/workflows/project09.yml", "docs/security-audits/09-enterprise-ai-finops.md"]
+  push:
+    paths: ["projects/09-enterprise-ai-finops/**", ".github/workflows/project09.yml", "docs/security-audits/09-enterprise-ai-finops.md"]
+  schedule:
+    - cron: "23 4 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: projects/09-enterprise-ai-finops
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.13"
+      - name: Regression and static checks
+        run: |
+          python -m pip install -r requirements-test.txt bandit==1.9.4 pip-audit==2.10.1
+          python -m pip check
+          python -m pytest -q
+          python -m scripts.reports
+          git diff --exit-code -- results/
+          node --check static/lab.js
+      - name: Dependency and source audit
+        run: |
+          bandit -q -r finops scripts
+          pip-audit -r requirements-test.txt --disable-pip --no-deps
+          npm ci
+          npm audit --audit-level=high
+          npx playwright install --with-deps chromium
+      - name: Secret scan
+        run: |
+          image=ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          snapshot="$RUNNER_TEMP/project09-source"
+          mkdir -p "$snapshot"
+          git -C "$GITHUB_WORKSPACE" archive HEAD | tar -xf - -C "$snapshot"
+          docker run --rm -v "$snapshot:/repo:ro" "$image" dir /repo --redact --no-banner
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" "$image" git /repo --log-opts=--all --redact --no-banner
+      - name: Container scan and smoke
+        run: |
+          image=aquasec/trivy@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c
+          docker compose build
+          docker save project09-finops:local -o "$RUNNER_TEMP/project09-image.tar"
+          docker run --rm -v "$RUNNER_TEMP/project09-image.tar:/image.tar:ro" "$image" image --input /image.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --no-progress
+          docker run --rm -v "$RUNNER_TEMP/project09-image.tar:/image.tar:ro" "$image" image --input /image.tar --scanners secret --exit-code 1 --no-progress
+          docker compose up -d --wait --wait-timeout 90
+          npm run browser -- http://127.0.0.1:8000
+      - name: Configured public smoke
+        if: vars.PROJECT09_LIVE_URL != '' && github.ref_name == 'main'
+        env:
+          LIVE_URL: ${{ vars.PROJECT09_LIVE_URL }}
+        run: |
+          curl --fail --retry 3 --max-time 75 "$LIVE_URL/health"
+          npm run browser -- "$LIVE_URL"
+      - if: always()
+        run: docker compose down

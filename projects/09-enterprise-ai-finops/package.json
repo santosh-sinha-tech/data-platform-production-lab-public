@@ -1,0 +1,10 @@
+{
+  "name": "elevatemantra-finops-browser-verification",
+  "private": true,
+  "scripts": {
+    "browser": "node scripts/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

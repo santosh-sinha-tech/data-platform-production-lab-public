@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: elevatemantra-ai-finops
+    runtime: docker
+    plan: free
+    rootDir: projects/09-enterprise-ai-finops
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: off

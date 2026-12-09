@@ -1,0 +1,8 @@
+**
+!requirements.txt
+!finops/
+!finops/*.py
+!static/
+!static/*
+!results/
+!results/benchmark.json
