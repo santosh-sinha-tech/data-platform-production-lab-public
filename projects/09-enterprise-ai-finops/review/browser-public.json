@@ -1,0 +1,46 @@
+{
+  "target": "https://elevatemantra-ai-finops.onrender.com/",
+  "chromium": "158.0.8127.108",
+  "initialReadyMs": 6686.737542,
+  "warmReplayMs": [
+    3884.470125,
+    3902.6537500000013,
+    3743.941042000002,
+    3906.822874999998,
+    3777.1057500000024,
+    3759.2298749999973,
+    3871.142249999997,
+    3793.756000000001,
+    3724.566583,
+    3809.6692089999997
+  ],
+  "layouts": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "scenarios": [
+    "duplicate",
+    "token-growth",
+    "retry-storm",
+    "fallback",
+    "tool-surge",
+    "tenant-spike",
+    "price-change",
+    "model-failure",
+    "evaluation-failure",
+    "partial-workflow"
+  ],
+  "staleResponseIgnored": true,
+  "htmlLinksVerified": true,
+  "browserErrors": []
+}

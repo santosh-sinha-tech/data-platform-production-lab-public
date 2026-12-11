@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07151a">
+  <title>AI FinOps Lab | ElevateMantra</title>
+  <link rel="icon" type="image/png" href="/assets/brand-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/lab.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="shell top-inner">
+    <a class="brand" href="/" aria-label="ElevateMantra AI FinOps Lab"><span class="mark" aria-hidden="true">↗</span><span>Elevate<strong>Mantra</strong><small>AI PLATFORM LABS</small></span></a>
+    <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#playground">Playground</a><a href="#architecture">Architecture</a><a href="#benchmarks">Benchmarks</a></nav>
+    <a class="source" href="https://github.com/santosh-sinha-tech/data-platform-production-lab-public">GitHub ↗</a>
+  </div>
+</header>
+<main id="main" class="shell">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="eyebrow"><span></span> PROJECT 09 / ENTERPRISE AI LAB</p>
+      <h1 id="title">AI FinOps &amp;<br><em>Cost Intelligence</em></h1>
+      <p class="intro">The cheapest AI request is not necessarily the cheapest successful business outcome.</p>
+      <a class="primary" href="#playground">Configure a scenario <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-flow" aria-label="Workflow from request to quality-passing outcome">
+      <div class="flow-head"><span>OUTCOME ECONOMICS</span><span class="signal">● SYNTHETIC</span></div>
+      <div class="flow-body">
+        <div><span class="flow-icon">↳</span><span><strong>Logical request</strong><small>Tenant · application · workflow</small></span></div>
+        <div><span class="flow-icon">≋</span><span><strong>Execution ledger</strong><small>Tokens · retrieval · tools · retries</small></span></div>
+        <div><span class="flow-icon">✓</span><span><strong>Quality-passing outcome</strong><small>All costs, one business result</small></span></div>
+      </div>
+    </div>
+  </section>
+  <section id="overview" aria-labelledby="overview-title">
+    <div class="section-head"><div><p class="eyebrow">OUTCOME ECONOMICS</p><h2 id="overview-title">Executive overview</h2></div>
+      <div class="selects"><label>View strategy <select id="strategy"><option value="quality-aware">Quality-aware</option><option value="premium">Fixed premium</option><option value="cheapest">Cheapest eligible</option></select></label><label>Compare to <select id="baseline"><option value="premium">Fixed premium</option><option value="cheapest">Cheapest eligible</option><option value="quality-aware">Quality-aware</option></select></label></div>
+    </div>
+    <div id="tiles" class="tiles" aria-label="Key simulation metrics"></div>
+    <p class="caption">All expenditure uses illustrative prices in USD. Model quality and model latency are simulated.</p>
+  </section>
+  <section id="playground" aria-labelledby="playground-title">
+    <div class="section-head"><div><p class="eyebrow">EXPERIMENT</p><h2 id="playground-title">Scenario playground</h2></div></div>
+    <div class="play-grid">
+    <form id="scenario-form" class="panel">
+      <p class="form-intro">Start with the default seed, then change one assumption and replay all three strategies.</p>
+      <div class="fields">
+        <label>Logical requests<input name="requests" type="number" min="1" max="1000" value="120" required></label>
+        <label>Workload seed<input name="seed" type="number" min="0" max="4294967295" value="42" required></label>
+        <label>Complex tasks (%)<input name="complex_pct" type="number" min="0" max="100" value="40" required></label>
+        <label>Quality threshold (%)<input name="quality" type="number" min="0" max="100" value="76" required></label>
+        <label>Latency limit (ms)<input name="latency_ms" type="number" min="100" max="10000" value="2200" required></label>
+        <label>Failure scenario<select name="scenario">
+          <option value="normal">Normal workload</option><option value="duplicate">Duplicate events</option>
+          <option value="token-growth">Unexpected token growth</option><option value="retry-storm">Retry storm</option>
+          <option value="fallback">Fallback escalation</option><option value="tool-surge">Tool invocation surge</option>
+          <option value="tenant-spike">Tenant expenditure spike</option><option value="price-change">Model price change</option>
+          <option value="model-failure">Model failure</option><option value="evaluation-failure">Evaluation failure</option>
+          <option value="partial-workflow">Partial workflow failure</option>
+        </select></label>
+        <label>Tenant monthly budget (¢)<input name="tenant_budget_cents" type="number" min="0" max="100000000" value="100" required></label>
+        <label>App monthly budget (¢)<input name="app_budget_cents" type="number" min="0" max="100000000" value="60" required></label>
+      </div>
+      <details><summary>Budget periods, allocation and custom model prices</summary>
+        <div class="fields">
+          <label>Daily cap (% of monthly)<input name="daily_budget_pct" type="number" min="1" max="100" value="50" required></label>
+          <label>Warning threshold (%)<input name="warning_pct" type="number" min="1" max="100" value="80" required></label>
+          <label>Replay days<input name="days" type="number" min="1" max="60" value="1" required></label>
+          <label>Shared allocation<select name="shared_policy"><option value="equal">Equal per active tenant</option><option value="direct-weighted">Proportional to direct spend</option></select></label>
+          <label>Shared infrastructure (¢)<input name="shared_cents" type="number" min="0" max="100000000" value="1" required></label>
+          <label>Anomaly multiplier<input name="anomaly_multiplier" type="number" min="1.05" max="10" step="0.01" value="1.8" required></label>
+        </div>
+        <p class="caption">Prices in nanodollars per token. 1,000 equals $1 per million tokens.</p>
+        <div id="price-fields"></div>
+      </details>
+      <div class="form-actions"><button type="submit" class="primary">Run scenario <span aria-hidden="true">→</span></button><button type="reset" class="quiet">Reset inputs</button></div>
+      <p id="run-status" role="status"></p>
+    </form>
+    <aside class="panel guide"><p class="eyebrow">FIRST RUN</p><h3>Try a retry storm</h3><p>Choose <strong>Retry storm</strong> and run the replay. Compare total spend, quality-pass rate and cost per passing outcome across the three strategies.</p><button id="preset" class="quiet" type="button">Load retry storm →</button><hr><h3>Then tighten the budget</h3><p>Lower the application budget to 1¢. The budget ledger shows which requests are rejected before execution and how much unused capacity is released.</p></aside>
+    </div>
+  </section>
+  <section id="routing"><div class="section-head"><div><p class="eyebrow">PAIRED REPLAY</p><h2>Model routing comparison</h2></div></div><div id="routes" class="panel"></div></section>
+  <section id="attribution"><div class="section-head"><div><p class="eyebrow">LEDGER</p><h2>Cost attribution</h2></div><label>Group by <select id="dimension"><option value="tenant">Tenant</option><option value="app">Application</option><option value="model">Model</option><option value="workflow">Workflow</option></select></label></div><div id="costs" class="panel"></div></section>
+  <section id="budgets"><div class="section-head"><div><p class="eyebrow">SPENDING CONTROLS</p><h2>Budget enforcement</h2></div></div><div id="budget-report" class="panel"></div></section>
+  <section id="anomalies"><div class="section-head"><div><p class="eyebrow">FAILURE LABORATORY</p><h2>Cost anomalies</h2></div></div><div id="findings" class="panel"></div></section>
+  <section id="benchmarks"><div class="section-head"><div><p class="eyebrow">LOCAL MEASUREMENTS</p><h2>Benchmark results</h2></div></div><div id="benchmark-report" class="panel">Loading measured results…</div></section>
+  <section id="architecture"><div class="section-head"><div><p class="eyebrow">SYSTEM DESIGN</p><h2>Architecture &amp; methodology</h2></div></div>
+    <div class="architecture">
+      <article class="panel"><h3>Seeded workload</h3><p>Three synthetic tenants submit summaries, RAG searches and tool-using case workflows. Each strategy receives the same generated requests.</p></article>
+      <article class="panel"><h3>Plan and reserve</h3><p>The gateway evaluates price, capability, estimated latency and budget. SQLite reserves the maximum cost of the chosen attempt chain.</p></article>
+      <article class="panel"><h3>Evaluate and reconcile</h3><p>Simulated quality is evaluated after execution. The ledger records each unique attempt and releases the unused reservation.</p></article>
+    </div>
+    <p class="caption">Cost per passing outcome includes all direct and shared spend divided by unique passing logical requests. When the denominator is zero, the metric displays “—”. Attribution views overlap. Monthly projection scales the observed average daily spend to 30 days. Public instances can pause while idle.</p>
+  </section>
+</main>
+<footer><div class="shell"><span>© ElevateMantra · Enterprise AI FinOps Lab</span><a href="https://www.elevatemantra.com/">ElevateMantra ↗</a><a href="https://github.com/santosh-sinha-tech/data-platform-production-lab-public">Public repository ↗</a></div></footer>
+</body>
+</html>

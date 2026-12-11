@@ -1,0 +1,46 @@
+{
+  "target": "local loopback",
+  "chromium": "158.0.8127.108",
+  "initialReadyMs": 584.9702499999999,
+  "warmReplayMs": [
+    208.81445800000074,
+    195.30045800000062,
+    217.86491600000045,
+    225.39166699999987,
+    185.01591700000063,
+    251.55387500000052,
+    349.98333300000013,
+    217.0576660000006,
+    208.90341700000045,
+    263.92804199999955
+  ],
+  "layouts": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "scenarios": [
+    "duplicate",
+    "token-growth",
+    "retry-storm",
+    "fallback",
+    "tool-surge",
+    "tenant-spike",
+    "price-change",
+    "model-failure",
+    "evaluation-failure",
+    "partial-workflow"
+  ],
+  "staleResponseIgnored": true,
+  "htmlLinksVerified": true,
+  "browserErrors": []
+}
