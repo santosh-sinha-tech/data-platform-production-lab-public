@@ -1,6 +1,6 @@
 # ElevateMantra — Enterprise AI FinOps & Cost Intelligence Lab
 
-**Local release candidate verified. Public review and deployment pending. Publication verdict: NOT APPROVED FOR PUBLICATION.**
+**APPROVED WITH DISCLOSED LIMITATIONS.** Project 09 is live on Render Free. [Public application](https://elevatemantra-ai-finops.onrender.com/)
 
 Enterprise AI model unit prices omit retries, fallbacks, retrieval, tools, and failed outcomes. The lab uses reproducible synthetic data to compare those costs alongside the quality and latency of actual logical outcomes. FastAPI and Pydantic serve the same-origin dashboard. A deterministic workload generator, profile-based router and evaluator feed a temporary SQLite ledger with exact integer charges. The project uses pytest, Playwright, Docker and an isolated GitHub Actions workflow.
 
@@ -22,6 +22,6 @@ Thirty pytest cases passed. Playwright verified the stale-result guard and all t
 
 ## Deployment and review
 
-The 47/60 initial and 51/60 final scores are local engineering self-review. Project 09 remains on hold for live HTTPS, live load and cold-start measurements, and final deployed screenshots. The external host must have enough free workspace capacity for a separate service. The lab uses one process, ephemeral SQLite, process-local throttling and simulated profiles. Prices and quality are illustrative. No real provider savings or production SLOs are claimed.
+Engineering self-review scored 47/60 initially, 51/60 after local remediation, and 53/60 after the live audit. The Playwright suite and eleven screenshot captures passed over public HTTPS. Warm replays took 3.72–3.91 seconds end to end, above the illustrative two-second target. Render can suspend free services after inactivity. Idle wake-up was not measured and workspace free hours are shared. The lab uses one process, ephemeral SQLite, process-local throttling and simulated profiles. Prices and quality are illustrative. No real provider savings or production SLOs are claimed.
 
-[Public repository](https://github.com/santosh-sinha-tech/data-platform-production-lab-public) · [Live validation status](review/LIVE_VALIDATION_RESULTS.md) · [Local screenshots](review/screenshots/README.md) · [Scorecard](review/REVIEW_SCORECARD.md)
+[Public repository](https://github.com/santosh-sinha-tech/data-platform-production-lab-public) · [Live validation status](review/LIVE_VALIDATION_RESULTS.md) · [Public and local screenshots](review/screenshots/README.md) · [Scorecard](review/REVIEW_SCORECARD.md)

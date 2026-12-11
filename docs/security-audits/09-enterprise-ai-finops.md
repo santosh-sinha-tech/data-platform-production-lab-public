@@ -6,7 +6,7 @@
 - Destination: public GitHub repository `santosh-sinha-tech/data-platform-production-lab-public`. Candidate branch `codex/09-enterprise-ai-finops`, intended integration target `main`.
 - Verified remote base: `70a3cd75e43ee52f825add2278f89e44ff66ec8e`.
 - Audited implementation head: `fadf7c351a171ed5c439e5a9fb6940364f3ad020`. This audit-record commit is scanned with the complete range separately before any push. No inherited unpublished commits.
-- Scope: tracked-tree snapshot, complete unpublished range, direct Project 09 code and dependencies, container, UI and evidence. Previously published source is included in the snapshot scan. This is not a new manual review of Projects 01–08. The public Render runtime remains out of scope until it exists.
+- Scope: tracked-tree snapshot, complete unpublished range, direct Project 09 code and dependencies, container, UI and evidence. Previously published source is included in the snapshot scan. This is not a new manual review of Projects 01–08. The December 11 follow-up adds public Render runtime, browser and screenshot evidence.
 
 ## Executed checks
 
@@ -23,7 +23,7 @@
 | Image vulnerabilities and secrets | Trivy `image --input /image.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1`; separate `--scanners secret --exit-code 1` | Trivy 0.69.3, `sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c`; DB updated 2026-12-09 01:22 UTC | PASS. Zero High/Critical and zero image secrets in final Linux AMD64 image `sha256:df0ca1259b49000523e66d0327418c604a7cd4b98b5d327504c9888bb4e32c89`. Trivy warned about advisory coverage for Alpine version metadata and third-party SBOM accuracy. |
 | Dependency licenses | `pip-licenses --format=json --packages ...` for 14 runtime packages, and npm lock/package license review | pip-licenses 6.0.1 | MIT, BSD-3-Clause, Apache-2.0 and PSF-2.0 runtime metadata. Playwright tooling uses Apache-2.0. Permit required license notices already distributed with the packages. |
 | Relevant OWASP controls | API validation and size, scope tampering, rate ceilings, CSP and header checks, no CORS allow, generic errors, browser stale response; restricted non-root container smoke | pytest and Playwright 1.65.2/Chrome 158 | PASS locally. No claim of a comprehensive penetration test or public certification. |
-| Free-host ingress, cold start and public screenshots | HTTPS browser, service capacity and deployed-version verification | Pending Render connection | NOT RUN. Required before publication approval. |
+| Free-host ingress and public screenshots | HTTPS health/header checks, deployed SHA verification and browser suite with eleven screenshots | Chrome 158 and Render Free | PASS for ingress, browser and screenshot scope. Idle wake-up was not measured. |
 
 ## Provenance and public metadata
 
@@ -31,4 +31,4 @@ The seeded simulator generates all requests, outcomes and ledger entries locally
 
 ## Gate decision
 
-Ready for a candidate branch after the final tree and commit-range scans. Main integration and publication approval are on hold pending successful deployment, HTTPS validation and public audit. The Actions workflow includes a weekly Wednesday 04:23 UTC scan. GitHub runs scheduled workflows from the default branch, so this cadence begins when the workflow reaches `main`.
+The public deployment and HTTPS audit closed the publication blocker. Approval carries the service limits in the [live validation record](../../projects/09-enterprise-ai-finops/review/LIVE_VALIDATION_RESULTS.md). The follow-up evidence is subject to the final staged-tree and commit-range scans and CI. The Actions workflow includes a weekly Wednesday 04:23 UTC scan. GitHub runs scheduled workflows from the default branch, so this cadence begins when the workflow reaches `main`.

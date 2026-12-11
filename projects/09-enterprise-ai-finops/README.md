@@ -42,4 +42,4 @@ The [Render blueprint](render.yaml) describes a separate free service. It requir
 
 Render Free can spin down after 15 minutes of inactivity and take about a minute to wake. Free compute hours are shared by the workspace. Keep prior labs' availability in mind when checking capacity. [Render free-service limits](https://render.com/docs/free)
 
-The latest URL and verification status belong in the [live validation record](review/LIVE_VALIDATION_RESULTS.md). Public sources and the brand site are linked here. [GitHub repository](https://github.com/santosh-sinha-tech/data-platform-production-lab-public) · [ElevateMantra](https://www.elevatemantra.com/)
+[Open Project 09 on Render](https://elevatemantra-ai-finops.onrender.com/). See the [live validation record](review/LIVE_VALIDATION_RESULTS.md) for browser timing, security checks and limitations. Public sources and the brand site are linked here. [GitHub repository](https://github.com/santosh-sinha-tech/data-platform-production-lab-public) · [ElevateMantra](https://www.elevatemantra.com/)
