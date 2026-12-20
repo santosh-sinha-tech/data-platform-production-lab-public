@@ -53,5 +53,5 @@ jobs:
           docker run --rm -v "$RUNNER_TEMP/project10-image.tar:/image.tar:ro" "$image" image --input /image.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --no-progress
           docker run --rm -v "$RUNNER_TEMP/project10-image.tar:/image.tar:ro" "$image" image --input /image.tar --scanners secret --exit-code 1 --no-progress
           docker run -d -p 127.0.0.1:8000:8000 em10
-          curl --retry 6 --retry-connrefused -f http://127.0.0.1:8000/health
+          curl --retry 6 --retry-all-errors --retry-max-time 75 --max-time 5 -f http://127.0.0.1:8000/health
           python smoke.py http://127.0.0.1:8000
