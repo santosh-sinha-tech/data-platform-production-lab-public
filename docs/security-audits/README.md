@@ -29,3 +29,5 @@ The owner authorized merging Projects 02–06 into main on 2026-11-18. See the [
 7. Review and scan subsequent report/fix commits, obtain explicit publication authorization, and verify the remote SHA after any authorized push.
 
 Projects 01 and 02 retain their original files and historical evidence. New reports supplement history; they do not retrospectively claim stronger audits than were actually performed.
+
+- [10 · Release engineering](10-enterprise-ai-release-engineering.md)

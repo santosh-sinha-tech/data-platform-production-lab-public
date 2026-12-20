@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: elevatemantra-ai-release-lab
+    runtime: docker
+    plan: free
+    rootDir: projects/10-enterprise-ai-release-engineering
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: off
