@@ -33,3 +33,7 @@ These instructions apply to all future work in this repository. They record the 
 ## Evidence integrity
 
 Use actual executed results, preserve relevant variability and confounders, distinguish measured metrics from estimates/proxies, and label synthetic data. Never fabricate successful tests, benchmark improvements, audit results, or cost savings. Preserve the privacy and audit requirements when adding new projects or modifying existing ones.
+
+## Portfolio homepage
+
+When adding a project, update both the directory tree and table in the root README. Verify every project appears once in each and link its README, architecture and available live demo.
