@@ -1,0 +1,2 @@
+# Runtime observations
+C and D advanced from approval through a shadow batch with zero visible requests and 2,000 extra synthetic units. SHA-256 buckets assign 1,000 IDs to cumulative exposures. C passed the 5% stage. At the 25% target, 136 finance requests among 235 exposed failed under scripted shift. Quality fell below 90% and latency reached 170 ms against 130. The trace restored 111. D continued through 50% to full exposure with 980 successes per 1,000. Offline gates alone missed C.
